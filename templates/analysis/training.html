@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Model Training - Innovation Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+        }
+
+        .features-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .feature-checkbox {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .feature-checkbox:hover {
+            border-color: #0ea5e9;
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .feature-checkbox input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #a7f3d0;
+            display: block;
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            display: block;
+        }
+
+        .status.loading {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid #0ea5e9;
+            color: #7dd3fc;
+            display: block;
+        }
+
+        .models-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .models-table th {
+            background: #1e293b;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #94a3b8;
+            border-bottom: 2px solid #334155;
+        }
+
+        .models-table td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            font-size: 0.9rem;
+        }
+
+        .models-table tr:hover {
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .metric-value {
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+
+        .action-btn {
+            background: none;
+            border: 1px solid #0ea5e9;
+            color: #0ea5e9;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            width: auto;
+            margin: 0 2px;
+        }
+
+        .action-btn:hover {
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        .nav-links {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .nav-links a {
+            color: #0ea5e9;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #06b6d4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ML Model Training</h1>
+            <p class="subtitle">Configure, train, and compare machine learning models</p>
+        </header>
+
+        <div class="grid">
+            <!-- Training Form -->
+            <div class="card">
+                <h2>Train New Model</h2>
+                <form id="trainingForm">
+                    <div class="form-group">
+                        <label for="modelName">Model Name</label>
+                        <input type="text" id="modelName" placeholder="e.g., Innovation Predictor v1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modelType">Model Type</label>
+                        <select id="modelType" required>
+                            <option value="">Select a model</option>
+                            <option value="rf">Random Forest</option>
+                            <option value="svm">Support Vector Machine</option>
+                            <option value="nn">Neural Network</option>
+                            <option value="gb">Gradient Boosting</option>
+                            <option value="lr">Linear Regression</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Features</label>
+                        <div class="features-group" id="featuresGroup">
+                            <!-- Features will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description (Optional)</label>
+                        <textarea id="description" placeholder="Notes about this model..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit">Train Model</button>
+                    <div id="trainingStatus" class="status"></div>
+                </form>
+            </div>
+
+            <!-- Trained Models List -->
+            <div class="card">
+                <h2>Trained Models</h2>
+                <div id="modelsList">
+                    <p style="color: #94a3b8;">Loading models...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'analysis:dashboard' %}">Dashboard</a>
+            <a href="{% url 'analysis:upload' %}">Upload Data</a>
+        </div>
+    </div>
+
+    <script>
+        const FEATURES = [
+            'gpa', 'class_size', 'active_learning_freq_per_week', 'teacher_experience_years',
+            'teacher_training_in_innovation', 'student_participation_score',
+            'attendance_rate', 'engagement_index', 'project_based_learning'
+        ];
+
+        // Initialize features checkboxes
+        function initializeFeatures() {
+            const container = document.getElementById('featuresGroup');
+            FEATURES.forEach(feature => {
+                const label = document.createElement('label');
+                label.className = 'feature-checkbox';
+                label.innerHTML = `
+                    <input type="checkbox" name="feature" value="${feature}" checked>
+                    ${feature.replace(/_/g, ' ')}
+                `;
+                container.appendChild(label);
+            });
+        }
+
+        // Load trained models
+        function loadModels() {
+            fetch('{% url "analysis:list_models" %}')
+                .then(response => response.json())
+                .then(data => {
+                    const modelsList = document.getElementById('modelsList');
+                    
+                    if (data.models.length === 0) {
+                        modelsList.innerHTML = '<p style="color: #94a3b8;">No models trained yet</p>';
+                        return;
+                    }
+                    
+                    let html = '<table class="models-table"><thead><tr>';
+                    html += '<th>Name</th><th>Type</th><th>R² Score</th><th>RMSE</th><th>Actions</th>';
+                    html += '</tr></thead><tbody>';
+                    
+                    data.models.forEach(model => {
+                        html += `<tr>
+                            <td>${model.name}</td>
+                            <td>${model.model_type}</td>
+                            <td><span class="metric-value">${model.r2_score ? model.r2_score.toFixed(4) : 'N/A'}</span></td>
+                            <td>${model.rmse ? model.rmse.toFixed(4) : 'N/A'}</td>
+                            <td>
+                                <button class="action-btn" onclick="activateModel(${model.id})">Activate</button>
+                                <button class="action-btn" onclick="deleteModel(${model.id})">Delete</button>
+                            </td>
+                        </tr>`;
+                    });
+                    
+                    html += '</tbody></table>';
+                    modelsList.innerHTML = html;
+                });
+        }
+
+        // Train model
+        document.getElementById('trainingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const modelName = document.getElementById('modelName').value;
+            const modelType = document.getElementById('modelType').value;
+            const selectedFeatures = Array.from(
+                document.querySelectorAll('input[name="feature"]:checked')
+            ).map(el => el.value);
+            const description = document.getElementById('description').value;
+            const status = document.getElementById('trainingStatus');
+            
+            if (selectedFeatures.length === 0) {
+                status.textContent = 'Please select at least one feature';
+                status.className = 'status error';
+                return;
+            }
+            
+            status.textContent = 'Training model...';
+            status.className = 'status loading';
+            
+            try {
+                const response = await fetch('{% url "analysis:train_model" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({
+                        name: modelName,
+                        model_type: modelType,
+                        selected_features: selectedFeatures,
+                        description: description,
+                    }),
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    status.textContent = `Model trained! R² Score: ${data.metrics.r2.toFixed(4)}`;
+                    status.className = 'status success';
+                    document.getElementById('trainingForm').reset();
+                    loadModels();
+                } else {
+                    status.textContent = `Error: ${data.error}`;
+                    status.className = 'status error';
+                }
+            } catch (error) {
+                status.textContent = `Error: ${error.message}`;
+                status.className = 'status error';
+            }
+        });
+
+        function activateModel(modelId) {
+            fetch(`/api/models/${modelId}/activate/`, { method: 'POST' })
+                .then(() => loadModels());
+        }
+
+        function deleteModel(modelId) {
+            if (confirm('Delete this model?')) {
+                fetch(`/api/models/${modelId}/delete/`, { method: 'DELETE' })
+                    .then(() => loadModels());
+            }
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let cookie of cookies) {
+                    cookie = cookie.trim();
+                    if (cookie.substring(0, name.length + 1) === name + '=') {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Initialize on page load
+        initializeFeatures();
+        loadModels();
+    </script>
+</body>
+</html>

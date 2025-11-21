@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings - Innovation Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .settings-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .settings-form {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .settings-section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0ea5e9;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ef4444;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            width: auto;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .form-group.two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #a7f3d0;
+            display: block;
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            display: block;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #0ea5e9;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .back-link:hover {
+            color: #06b6d4;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <header>
+            <h1>System Settings</h1>
+            <p style="color: #94a3b8;">Configure platform behavior and features</p>
+        </header>
+
+        <div class="settings-form">
+            <form id="settingsForm">
+                <!-- General Settings -->
+                <div class="settings-section">
+                    <h3 class="section-title">General Settings</h3>
+                    <div class="form-group">
+                        <label for="platformName">Platform Name</label>
+                        <input type="text" id="platformName" value="{{ config.platform_name }}" required>
+                    </div>
+                </div>
+
+                <!-- Feature Flags -->
+                <div class="settings-section">
+                    <h3 class="section-title">Feature Flags</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="enablePredictions" {% if config.enable_predictions %}checked{% endif %}>
+                            <span>Enable Predictions</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="enableReports" {% if config.enable_reports %}checked{% endif %}>
+                            <span>Enable Reports</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="enableExports" {% if config.enable_exports %}checked{% endif %}>
+                            <span>Enable Exports</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="enableTraining" {% if config.enable_model_training %}checked{% endif %}>
+                            <span>Enable Model Training</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Data Settings -->
+                <div class="settings-section">
+                    <h3 class="section-title">Data Settings</h3>
+                    <div class="form-group two-col">
+                        <div>
+                            <label for="maxUpload">Max Upload Size (MB)</label>
+                            <input type="number" id="maxUpload" value="{{ config.max_upload_size_mb }}" min="1">
+                        </div>
+                        <div>
+                            <label for="retentionDays">Data Retention (days)</label>
+                            <input type="number" id="retentionDays" value="{{ config.retention_days }}" min="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prediction Settings -->
+                <div class="settings-section">
+                    <h3 class="section-title">Prediction Settings</h3>
+                    <div class="form-group two-col">
+                        <div>
+                            <label for="confidenceThreshold">Min Confidence Threshold</label>
+                            <input type="number" id="confidenceThreshold" value="{{ config.min_confidence_threshold }}" min="0" max="1" step="0.1">
+                        </div>
+                        <div>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="enableConfidence" {% if config.enable_confidence_intervals %}checked{% endif %}>
+                                <span>Enable Confidence Intervals</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Settings -->
+                <div class="settings-section">
+                    <h3 class="section-title">Performance Settings</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="cacheEnabled" {% if config.cache_enabled %}checked{% endif %}>
+                            <span>Enable Caching</span>
+                        </label>
+                    </div>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label for="cacheTimeout">Cache Timeout (seconds)</label>
+                        <input type="number" id="cacheTimeout" value="{{ config.cache_timeout_seconds }}" min="1">
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="settings-section">
+                    <h3 class="section-title">Notification Settings</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="enableNotifications" {% if config.enable_notifications %}checked{% endif %}>
+                            <span>Enable Notifications</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="enableEmails" {% if config.email_alerts_enabled %}checked{% endif %}>
+                            <span>Enable Email Alerts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit">Save Settings</button>
+                <div id="settingsStatus" class="status"></div>
+            </form>
+
+            <a href="{% url 'analysis:admin_dashboard' %}" class="back-link">← Back to Admin Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const settings = {
+                platform_name: document.getElementById('platformName').value,
+                enable_predictions: document.getElementById('enablePredictions').checked,
+                enable_reports: document.getElementById('enableReports').checked,
+                enable_exports: document.getElementById('enableExports').checked,
+                enable_model_training: document.getElementById('enableTraining').checked,
+                max_upload_size_mb: document.getElementById('maxUpload').value,
+                retention_days: document.getElementById('retentionDays').value,
+                min_confidence_threshold: document.getElementById('confidenceThreshold').value,
+                enable_confidence_intervals: document.getElementById('enableConfidence').checked,
+                cache_enabled: document.getElementById('cacheEnabled').checked,
+                cache_timeout_seconds: document.getElementById('cacheTimeout').value,
+                enable_notifications: document.getElementById('enableNotifications').checked,
+                email_alerts_enabled: document.getElementById('enableEmails').checked,
+            };
+            
+            const status = document.getElementById('settingsStatus');
+            status.textContent = 'Saving settings...';
+            status.className = 'status';
+            
+            try {
+                const response = await fetch('{% url "analysis:admin_settings" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify(settings)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    status.textContent = 'Settings saved successfully!';
+                    status.className = 'status success';
+                } else {
+                    status.textContent = `Error: ${data.error}`;
+                    status.className = 'status error';
+                }
+            } catch (error) {
+                status.textContent = `Error: ${error.message}`;
+                status.className = 'status error';
+            }
+        });
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let cookie of cookies) {
+                    cookie = cookie.trim();
+                    if (cookie.substring(0, name.length + 1) === name + '=') {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>
